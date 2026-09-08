@@ -1,4 +1,5 @@
 # AIverse - AI Tools Directory
+- [ResumeAI](https://withresumeai.com/) - AI resume builder with free ATS checker and open ATS dataset
 
 AIverse is a comprehensive directory of 1000+ AI tools, built with React, TypeScript, and Vite. The application provides users with an intuitive interface to discover, search, and explore various AI tools across multiple categories.
 
