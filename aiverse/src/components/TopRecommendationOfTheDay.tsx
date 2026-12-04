@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react'
+import { logoSrc } from '../lib/logo'
 import { Award, Star, ExternalLink, Sparkles } from 'lucide-react'
 import { supabase, Tool } from '../lib/supabase'
-import { openToolLink } from '../utils/affiliateLinks'
+import OutboundLink from './OutboundLink'
 
 // High-rated tool recommendations (9.0+ rating) for daily rotation
 const dailyRecommendations = [
@@ -90,12 +91,6 @@ function TopRecommendationOfTheDay() {
     setLoading(false)
   }, [])
 
-  const handleVisitTool = () => {
-    if (topRecommendation) {
-      openToolLink(topRecommendation.link)
-    }
-  }
-
   const handleLearnMore = () => {
     if (topRecommendation) {
       // Scroll to the tool in the main list or show more info
@@ -141,7 +136,7 @@ function TopRecommendationOfTheDay() {
       <div className="featured-tool-large" style={{display: 'flex', alignItems: 'center', gap: '24px'}}>
         <div className="tool-logo" style={{flexShrink: 0}}>
           <img 
-            src={topRecommendation.logo_url} 
+            src={logoSrc(topRecommendation.logo_url, topRecommendation.link) || undefined} 
             alt={`${topRecommendation.name} logo`} 
             style={{
               width: '80px', 
@@ -169,32 +164,9 @@ function TopRecommendationOfTheDay() {
           </div>
           
           <div style={{display: 'flex', gap: '12px', alignItems: 'center'}}>
-            <button 
-              onClick={handleVisitTool}
-              className="btn-blue"
-              style={{
-                background: 'white', 
-                color: '#3B82F6', 
-                padding: '12px 24px', 
-                borderRadius: '25px', 
-                border: 'none', 
-                fontWeight: '600', 
-                cursor: 'pointer',
-                fontSize: '16px',
-                transition: 'all 0.3s ease',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
-              }}
-              onMouseOver={(e) => {
-                e.currentTarget.style.transform = 'translateY(-2px)'
-                e.currentTarget.style.boxShadow = '0 6px 16px rgba(0,0,0,0.15)'
-              }}
-              onMouseOut={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)'
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)'
-              }}
-            >
+            <OutboundLink href={topRecommendation.link} placement="top-pick" className="aw-btn aw-btn-light">
               Explore Now
-            </button>
+            </OutboundLink>
             
             <button
               onClick={handleLearnMore}

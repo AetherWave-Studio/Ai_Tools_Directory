@@ -1,0 +1,297 @@
+{
+  "source": "https://aetherwavestudio.com/static/data/apps.json",
+  "catalogueUpdated": "2026-11-10",
+  "snapshot": "2026-12-04",
+  "apps": [
+    {
+      "id": "voxbot",
+      "name": "VoxBot Chat",
+      "headline": "Just ask",
+      "blurb": "Tell VoxBot what you want and it plans and makes it with you: songs, images, videos and characters, all from one chat. It also answers questions about the platform.",
+      "route": "/voxbot",
+      "group": "Start",
+      "color": "#06b6d4",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/voxbot.png"
+    },
+    {
+      "id": "quick-create",
+      "name": "Quick Create",
+      "headline": "Make something in a minute",
+      "blurb": "One-tap creation built for your phone. Pick a mode (image, video, music, style, dance or song), add a photo or an idea, and get a finished result.",
+      "route": "/quick-create",
+      "group": "Start",
+      "color": "#06b6d4",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/quick-create.png"
+    },
+    {
+      "id": "music-studio",
+      "name": "Music Studio",
+      "headline": "Generate a song",
+      "blurb": "Create full tracks with AI by describing the style, mood, and vocals you want. Choose from multiple models and get complete songs with lyrics in 60 to 120 seconds.",
+      "route": "/studio-pages/music-studio.html",
+      "group": "Music",
+      "color": "#f59e0b",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/music-studio.png"
+    },
+    {
+      "id": "music-editing",
+      "name": "Music Editing",
+      "headline": "Edit and mix",
+      "blurb": "Layer multiple songs, adjust volume and panning, add effects like EQ and reverb, and export polished WAV or MP3 mixes. The browser-based DAW combines timeline editing with a full effects rack.",
+      "route": "/studio-pages/music-editing.html",
+      "group": "Music",
+      "color": "#f59e0b",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/music-editing.png"
+    },
+    {
+      "id": "music-daw",
+      "name": "Music DAW",
+      "headline": "Mix with an AI engineer",
+      "blurb": "A full multitrack studio in the browser, with Sonnet on the desk. Ask for the mix you want and it moves the faders, builds the racks and explains what it did.",
+      "route": "/creator-studio/music-daw.html",
+      "group": "Music",
+      "color": "#f59e0b",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/music-daw.png"
+    },
+    {
+      "id": "master-audio",
+      "name": "Master Audio",
+      "headline": "Master your track",
+      "blurb": "Apply one-click mastering with genre presets and loudness normalization to produce a studio-ready 24-bit/48kHz WAV master. Uses a Pedalboard processing chain for final polish.",
+      "route": "/mastering-picker",
+      "group": "Music",
+      "color": "#f59e0b",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/master-audio.png"
+    },
+    {
+      "id": "make-it-live",
+      "name": "Make it Live",
+      "headline": "Turn a studio track into a live take",
+      "blurb": "Put your song in a real venue sound with room tone and a crowd that reacts, then download the live version.",
+      "route": "/live-room",
+      "group": "Music",
+      "color": "#f59e0b",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/make-it-live.png"
+    },
+    {
+      "id": "album-art",
+      "name": "Album Art Studio",
+      "headline": "Design album art",
+      "blurb": "Generate cover artwork that matches your sound, tailored for album-art dimensions and visual impact.",
+      "route": "/studio-pages/album-art-studio.html",
+      "group": "Music",
+      "color": "#ec4899",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/album-art-2026-12.png"
+    },
+    {
+      "id": "prompt-machine",
+      "name": "The Prompt Machine",
+      "headline": "Build a Suno prompt",
+      "blurb": "Build a professional Suno music prompt in seconds. Pick from 50+ genres, tune the mood and vocals, write lyrics with an AI assistant, and send it straight to the studio. Includes genre fusion mode to blend two sounds into something new.",
+      "route": "/prompt-machine",
+      "group": "Music",
+      "color": "#f59e0b",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/prompt-machine.png"
+    },
+    {
+      "id": "video-studio",
+      "name": "Video Studio",
+      "headline": "Generate video",
+      "blurb": "Create cinematic AI videos from text prompts or by animating existing images, choosing from multiple models and durations.",
+      "route": "/studio-pages/video-studio.html",
+      "group": "Video",
+      "color": "#06b6d4",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/video-studio.png"
+    },
+    {
+      "id": "project-studio",
+      "name": "Project Studio",
+      "headline": "Compose a full video",
+      "blurb": "Multi-track timeline editor supporting video, overlay, audio, and text layers with effects, transitions, and frame-level control. Renders to YouTube, TikTok, and Reels presets.",
+      "route": "/creator-studio/project-studio.html",
+      "group": "Video",
+      "color": "#06b6d4",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/project-studio.png"
+    },
+    {
+      "id": "video-editing",
+      "name": "Video Editing",
+      "headline": "Edit any video",
+      "blurb": "Use AI-assisted tools to edit videos, adjust composition, enhance quality, and prepare final exports for streaming or social.",
+      "route": "/studio-pages/video-editing.html",
+      "group": "Video",
+      "color": "#06b6d4",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/video-editing.png"
+    },
+    {
+      "id": "motion-transfer",
+      "name": "Motion Transfer",
+      "headline": "Bring a still to life",
+      "blurb": "Kling's motion control transfers movement from a reference video onto an image, reconstructing body dynamics, gestures, expressions, and lip sync.",
+      "route": "/studio-pages/dance-transfer.html",
+      "group": "Video",
+      "color": "#06b6d4",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/motion-transfer.png"
+    },
+    {
+      "id": "lipsync",
+      "name": "Lipsync Studio",
+      "headline": "Lip-sync to audio",
+      "blurb": "Make any image or video character talk or sing.",
+      "route": "/studio-pages/lipsync-studio.html",
+      "group": "Video",
+      "color": "#06b6d4",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/lipsync.png"
+    },
+    {
+      "id": "storyboard-studio",
+      "name": "Storyboard Studio",
+      "headline": "Storyboard a video",
+      "blurb": "Turn a treatment into a shot-by-shot board before you spend a credit on generation.",
+      "route": "/storyboard-studio",
+      "group": "Video",
+      "color": "#06b6d4",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/storyboard-studio.png"
+    },
+    {
+      "id": "image-studio",
+      "name": "Image Studio",
+      "headline": "Generate images",
+      "blurb": "Create visuals by describing subject, style, lighting, and mood using multiple AI image models. Generate individual images or batches with full control over aspect ratio.",
+      "route": "/studio-pages/image-studio.html",
+      "group": "Image",
+      "color": "#ec4899",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/image-studio.png"
+    },
+    {
+      "id": "image-editing",
+      "name": "Image Editing",
+      "headline": "Edit any image",
+      "blurb": "Inpaint missing sections, remove objects, upscale resolution, reframe, restyle with new aesthetics, or refine details using AI-powered editing tools.",
+      "route": "/studio-pages/image-editing.html",
+      "group": "Image",
+      "color": "#ec4899",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/image-editing.png"
+    },
+    {
+      "id": "filter-gallery",
+      "name": "Filter Gallery",
+      "headline": "Apply a filter",
+      "blurb": "Restyle your images with a curated gallery of branded visual filters that transform the aesthetic without changing content.",
+      "route": "/static/image-filters/filter-gallery.html",
+      "group": "Image",
+      "color": "#ec4899",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/filter-gallery.png"
+    },
+    {
+      "id": "graphic-novel",
+      "name": "Graphic Novel",
+      "headline": "Build a graphic novel",
+      "blurb": "Transform a story into a multi-page illustrated comic with consistent characters and layouts. AI writes the script, generates panels, and exports as PDF, EPUB, and CBZ.",
+      "route": "/graphic-novel",
+      "group": "Image",
+      "color": "#ec4899",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/graphic-novel.png"
+    },
+    {
+      "id": "style-match",
+      "name": "Style Match",
+      "headline": "Put yourself in any look",
+      "blurb": "Drop in yourself or your character, then any image whose style and composition you love. You come back styled to match: its pose, framing, lighting and look, still you.",
+      "route": "/style-match",
+      "group": "Image",
+      "color": "#ec4899",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/style-match.jpg"
+    },
+    {
+      "id": "brand-studio",
+      "name": "Brand Studio",
+      "headline": "Build a brand identity",
+      "blurb": "Thirteen disciplines in one workspace - logo, merch, social, poster, product, UGC ads and a full edit board. Your Brand Kit conditions every generation so the work stays on-brand.",
+      "route": "/brand-studio-premium",
+      "group": "Brand",
+      "color": "#ec4899",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/brand-studio-2026-12.png"
+    },
+    {
+      "id": "ugc-studio",
+      "name": "UGC Studio",
+      "headline": "Create as a character",
+      "blurb": "Build a cast of AI creators with their own faces and voices, then make talking ads, reviews and posts as them.",
+      "route": "/ugc-studio",
+      "group": "Brand",
+      "color": "#ec4899",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/ugc-studio.png"
+    },
+    {
+      "id": "ad-studio",
+      "name": "Ad Studio",
+      "headline": "Make ad creative",
+      "blurb": "Generate on-brand advertising videos fast, tailored for different platforms and promotional styles.",
+      "route": "/studio-pages/ad-studio.html",
+      "group": "Brand",
+      "color": "#06b6d4",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/ad-studio-2026-12.png"
+    },
+    {
+      "id": "soul-forge",
+      "name": "Soul Forge",
+      "headline": "Forge a band identity",
+      "blurb": "Upload a song and let AI generate a complete artist identity including band name, member bios, origin story, and a shareable collectible card.",
+      "route": "/soul-forge",
+      "group": "Brand",
+      "color": "#f59e0b",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/soul-forge-2026-12.png"
+    },
+    {
+      "id": "social-cast",
+      "name": "Social-Cast",
+      "headline": "One post - 8 destinations",
+      "blurb": "Write it once and publish everywhere - one post fanned out to eight destinations, sized and captioned for each.",
+      "route": "/studio-pages/social-cast.html",
+      "group": "Radio + Promote",
+      "color": "#06b6d4",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/social-cast-2026-12.png"
+    },
+    {
+      "id": "track-reels",
+      "name": "Track Reels",
+      "headline": "Turn a song into Reels",
+      "blurb": "Transform a single song into 1 to 4 social-ready shorts or a full music video with beat-synced cuts, AI-generated b-roll, and burned-in lyrics. Supports up to 10 visual references.",
+      "route": "/static/track-reels.html",
+      "group": "Radio + Promote",
+      "color": "#06b6d4",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/track-reels-2026-12.png"
+    },
+    {
+      "id": "highlight-reels",
+      "name": "Highlight Reels",
+      "headline": "Auto-highlight your video",
+      "blurb": "Extract the best moments from long-form video or a YouTube URL into 30-second clips. Uses transcript analysis to pick high-impact hooks.",
+      "route": "/static/highlight-reels.html",
+      "group": "Radio + Promote",
+      "color": "#06b6d4",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/highlight-reels-2026-12.png"
+    },
+    {
+      "id": "radio-network",
+      "name": "Radio",
+      "headline": "Listen to AetherWave Radio",
+      "blurb": "Tune in to stations playing music made on AetherWave, around the clock.",
+      "route": "/radio",
+      "group": "Radio + Promote",
+      "color": "#22c55e",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/radio-network.png"
+    },
+    {
+      "id": "get-on-the-radio",
+      "name": "Submit to Radio",
+      "headline": "Get your track played",
+      "blurb": "Send a song to AetherWave Radio for free and hear it on air.",
+      "route": "/static/get-on-the-radio.html",
+      "group": "Radio + Promote",
+      "color": "#22c55e",
+      "thumbnail": "https://aetherwavestudio.com/static/assets/app-cards/get-on-the-radio.png"
+    }
+  ]
+}

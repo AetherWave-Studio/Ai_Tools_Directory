@@ -14,6 +14,8 @@ import RecommendationEngine from '../components/RecommendationEngine'
 import AetherWaveHero from '../components/AetherWaveHero'
 import AetherWaveBanner from '../components/AetherWaveBanner'
 import AetherWaveTopHero from '../components/AetherWaveTopHero'
+import PlatformApps from '../components/PlatformApps'
+import ToolsWeUse from '../components/ToolsWeUse'
 
 type SortOption = 'popularity' | 'alphabetical' | 'newest'
 type ViewMode = 'grid' | 'list'
@@ -234,10 +236,17 @@ function HomePage() {
         {/* Real-time Updates Banner */}
         <RealTimeUpdates />
 
-        {/* Partner tools we use + recommend (affiliate strip) - homepage only */}
+        {/* Row 193: AetherWave's own apps, what we run on, then the team's picks - homepage only */}
         {!category && !searchQuery && !showAdvancedFilters && (
-          <AetherWaveHero />
+          <>
+            <PlatformApps />
+            <ToolsWeUse />
+            <AetherWaveHero />
+          </>
         )}
+
+        {/* On a category page, our own apps for that medium lead (labelled as ours) */}
+        {category && !searchQuery && <PlatformApps category={category} />}
 
         {/* Enhanced Search Bar with Voice Search */}
         <div className="mb-8">
@@ -308,7 +317,7 @@ function HomePage() {
 
         {/* Enhanced Filter and Sort Controls */}
         <div id="all-ai-tools" className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-          <div className="flex items-center space-x-4">
+          <div className="flex flex-wrap items-center gap-3">
             <h1 className="heading-section text-gray-900 dark:text-gray-100">
               {category 
                 ? `${category.charAt(0).toUpperCase() + category.slice(1).replace('-', ' ')} Tools` 
@@ -320,14 +329,9 @@ function HomePage() {
             <span className="body-md text-gray-500 dark:text-gray-400">
               ({filteredTools.length} tools)
             </span>
-            {filteredTools.length > 100 && (
-              <span className="px-2 py-1 bg-gradient-to-r from-purple-100 to-blue-100 dark:from-purple-900/30 dark:to-blue-900/30 text-purple-600 dark:text-purple-400 rounded-full text-xs font-medium">
-                🔥 Huge Collection!
-              </span>
-            )}
           </div>
 
-          <div className="flex items-center space-x-4">
+          <div className="flex flex-wrap items-center gap-3">
             {/* Advanced Filters Toggle */}
             <AdvancedFilters 
               filters={filters}

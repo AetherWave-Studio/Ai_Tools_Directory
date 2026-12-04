@@ -1,121 +1,88 @@
-import React from 'react'
-import { Outlet, Link, useLocation } from 'react-router-dom'
-import { Menu, X, BookOpen, ShoppingBag, Newspaper } from 'lucide-react'
+import React, { useEffect, useState } from 'react'
+import { Outlet, Link } from 'react-router-dom'
+import { Menu, X, ArrowUpRight } from 'lucide-react'
 import Sidebar from './Sidebar'
-import DarkModeToggle from './DarkModeToggle'
 import Footer from './Footer'
-import { useState } from 'react'
+import { PLATFORM_ORIGIN, platformUrl } from '../lib/platform'
+
+/**
+ * Site shell (row 193, 2026-12-04): AetherWave look, always dark on the near-black base.
+ * Header: the official landscape logo back to the platform, the hub's own links, and a clear
+ * "Open AetherWave Studio" button. Under it, the affiliate disclosure every page carries.
+ * Every platform link goes through platformUrl (UTM-tagged).
+ */
+const NAV: { label: string; href: string; external?: boolean; internal?: boolean; content: string }[] = [
+  { label: 'Directory', href: '/', internal: true, content: 'directory' },
+  { label: 'About', href: '/about', internal: true, content: 'about' },
+  { label: 'Apps', href: `${PLATFORM_ORIGIN}/apps`, external: true, content: 'apps' },
+  { label: 'Shop', href: `${PLATFORM_ORIGIN}/shop`, external: true, content: 'shop' },
+  { label: 'AI Music Report', href: `${PLATFORM_ORIGIN}/ai-music-report`, external: true, content: 'ai-music-report' },
+  { label: 'Blog', href: 'https://blog.aetherwavestudio.com', external: true, content: 'blog' },
+  { label: 'Submit a tool', href: 'https://docs.google.com/forms/d/e/1FAIpQLSdnX3LsD5NU1_SMq79IRstx2XsZ-Dt76QlDi44R3OP98vDTwA/viewform?usp=header', external: true, content: 'submit' },
+]
+
+function navHref(item: (typeof NAV)[number]) {
+  return item.href.startsWith(PLATFORM_ORIGIN) ? platformUrl(item.href, 'header', item.content) : item.href
+}
 
 function Layout() {
-  const location = useLocation()
   const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [userMenuOpen, setUserMenuOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  // The AetherWave look is dark only: pin the class the Tailwind dark: variants read.
+  useEffect(() => {
+    document.documentElement.classList.add('dark')
+    try { localStorage.setItem('theme', 'dark') } catch { /* private mode */ }
+  }, [])
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
-      {/* Skip to main content link for accessibility */}
-      <a href="#main-content" className="skip-link sr-only focus:not-sr-only">
-        Skip to main content
-      </a>
-      
-      {/* Enhanced Navigation Bar */}
-      <nav className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-50 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            {/* Logo and mobile menu button */}
-            <div className="flex items-center">
-              <button
-                onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="md:hidden p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-                aria-label="Toggle sidebar"
-              >
-                {sidebarOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-              </button>
-              <a 
-                href="https://aetherwavestudio.com" 
-                className="logo-link flex items-center ml-2 md:ml-0"
-                aria-label="AIverse - Premium AI Tools Directory"
-              >
-                <img 
-                  src="https://pub-072d159fccde4f248d11860d471880b6.r2.dev/template-assets/Logos/Logo-landscape-3c-t.png" 
-                  alt="AetherWave Studio Ai Tools Directory" 
-                  className="aiverse-logo"
-                />
-              </a>
-            </div>
+    <div className="aw-shell min-h-screen">
+      <a href="#main-content" className="skip-link sr-only focus:not-sr-only">Skip to main content</a>
 
-            {/* Navigation Links */}
-            <div className="hidden md:flex items-center space-x-8">
-              <a
-                href="https://aetherwavestudio.com"
-                className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 px-3 py-2 text-sm font-medium transition-colors font-inter"
-              >
-                Home
-              </a>
-              <Link
-                to="/about"
-                className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 px-3 py-2 text-sm font-medium transition-colors font-inter"
-              >
-                About Us
-              </Link>
-              <a
-                href="https://amzn.to/4cJpZYz"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 px-3 py-2 text-sm font-medium transition-colors font-inter flex items-center gap-1.5"
-              >
-                <BookOpen className="h-4 w-4" /> E-Book
-              </a>
-              <a
-                href="https://aetherwavestudio.com/static/shop.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 px-3 py-2 text-sm font-medium transition-colors font-inter flex items-center gap-1.5"
-              >
-                <ShoppingBag className="h-4 w-4" /> Shop
-              </a>
-              <a
-                href="https://blog.aetherwavestudio.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 px-3 py-2 text-sm font-medium transition-colors font-inter flex items-center gap-1.5"
-              >
-                <Newspaper className="h-4 w-4" /> Blog
-              </a>
-              <a
-                href="https://docs.google.com/forms/d/e/1FAIpQLSdnX3LsD5NU1_SMq79IRstx2XsZ-Dt76QlDi44R3OP98vDTwA/viewform?usp=header"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100 px-3 py-2 text-sm font-medium transition-colors font-inter"
-              >
-                Submit Tool
-              </a>
+      <nav className="aw-header" aria-label="Main">
+        <div className="aw-header-inner">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              className="aw-icon-btn md:hidden"
+              aria-label={sidebarOpen ? 'Close categories' : 'Open categories'}
+            >
+              {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+            <a href={platformUrl('/', 'header', 'logo')} className="aw-logo-link" aria-label="AetherWave Studio home">
+              <img src="/brand/aetherwave-studio-landscape-logo.svg" alt="AetherWave Studio" className="aw-logo" width={124} height={40} />
+            </a>
+            <Link to="/" className="aw-hub-name">AI Hub</Link>
+          </div>
 
-              {/* Dark Mode Toggle */}
-              <DarkModeToggle />
-            </div>
+          <div className="hidden lg:flex items-center gap-1">
+            {NAV.map((item) => item.internal ? (
+              <Link key={item.label} to={item.href} className="aw-nav-link">{item.label}</Link>
+            ) : (
+              <a key={item.label} href={navHref(item)} target="_blank" rel="noopener noreferrer" className="aw-nav-link">{item.label}</a>
+            ))}
+          </div>
 
-            {/* Mobile menu button */}
-            <div className="md:hidden flex items-center space-x-2">
-              <DarkModeToggle />
-              <button
-                onClick={() => setUserMenuOpen(!userMenuOpen)}
-                className="p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-                aria-label="Toggle menu"
-              >
-                <Menu className="h-6 w-6" />
-              </button>
-            </div>
+          <div className="flex items-center gap-2">
+            <a href={platformUrl('/', 'header', 'open-studio')} className="aw-btn aw-btn-primary aw-btn-sm">
+              <span className="hidden sm:inline">Open AetherWave Studio</span>
+              <span className="sm:hidden">Studio</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <button onClick={() => setMenuOpen(!menuOpen)} className="aw-icon-btn lg:hidden" aria-label="Menu" aria-expanded={menuOpen}>
+              <Menu className="h-5 w-5" />
+            </button>
           </div>
         </div>
       </nav>
 
       <div className="flex">
-        {/* Enhanced Sidebar */}
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-
-        {/* Main Content */}
-        <div className="flex-1 md:ml-64 flex flex-col min-h-[calc(100vh-4rem)]">
+        <div className="flex-1 md:ml-64 flex flex-col min-h-[calc(100vh-4rem)] min-w-0">
+          {/* Inside the content column: the fixed sidebar would cover its first 240 px at md and up */}
+          <p className="aw-disclosure" role="note">
+            Some links here are affiliate or referral links, each marked where it appears. If you sign up or buy through one we may earn a commission or credits, at no cost to you. As an Amazon Associate we earn from qualifying purchases. It never changes where a tool is listed.
+          </p>
           <main id="main-content" className="flex-1">
             <Outlet />
           </main>
@@ -123,60 +90,14 @@ function Layout() {
         </div>
       </div>
 
-      {/* Mobile navigation menu overlay */}
-      {userMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-50 bg-black bg-opacity-50" onClick={() => setUserMenuOpen(false)}>
-          <div className="absolute top-16 right-4 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg py-1 border dark:border-gray-700">
-            <a
-              href="https://aetherwavestudio.com"
-              className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 font-inter transition-colors"
-              onClick={() => setUserMenuOpen(false)}
-            >
-              Home
-            </a>
-            <Link
-              to="/about"
-              className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 font-inter transition-colors"
-              onClick={() => setUserMenuOpen(false)}
-            >
-              About Us
-            </Link>
-            <a
-              href="https://amzn.to/4cJpZYz"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 font-inter transition-colors"
-              onClick={() => setUserMenuOpen(false)}
-            >
-              E-Book
-            </a>
-            <a
-              href="https://aetherwavestudio.com/static/shop.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 font-inter transition-colors"
-              onClick={() => setUserMenuOpen(false)}
-            >
-              Shop
-            </a>
-            <a
-              href="https://blog.aetherwavestudio.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 font-inter transition-colors"
-              onClick={() => setUserMenuOpen(false)}
-            >
-              Blog
-            </a>
-            <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSdnX3LsD5NU1_SMq79IRstx2XsZ-Dt76QlDi44R3OP98vDTwA/viewform?usp=header"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 font-inter transition-colors"
-              onClick={() => setUserMenuOpen(false)}
-            >
-              Submit Tool
-            </a>
+      {menuOpen && (
+        <div className="lg:hidden fixed inset-0 z-50 bg-black/60" onClick={() => setMenuOpen(false)}>
+          <div className="aw-menu" onClick={(e) => e.stopPropagation()}>
+            {NAV.map((item) => item.internal ? (
+              <Link key={item.label} to={item.href} className="aw-menu-link" onClick={() => setMenuOpen(false)}>{item.label}</Link>
+            ) : (
+              <a key={item.label} href={navHref(item)} target="_blank" rel="noopener noreferrer" className="aw-menu-link" onClick={() => setMenuOpen(false)}>{item.label}</a>
+            ))}
           </div>
         </div>
       )}

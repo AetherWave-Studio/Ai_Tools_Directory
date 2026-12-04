@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
+import { logoSrc } from '../lib/logo'
 import { Star, ChevronRight, Calendar } from 'lucide-react'
-import { openToolLink } from '../utils/affiliateLinks'
+import OutboundLink, { PaidLinkTag } from './OutboundLink'
+import { linkKind } from '../utils/affiliateLinks'
 
 // New tools data from Toolify.ai for August 2025
 const newToolsData = [
@@ -16,7 +18,6 @@ const newToolsData = [
   {"name": "Surfer SEO", "description": "SEO tool for improving rankings.", "link": "https://surferseo.com", "logo_url": "https://logo.clearbit.com/surferseo.com", "stars": 4, "category": "SEO"},
   {"name": "Writesonic", "description": "Marketing and ad content creator.", "link": "https://writesonic.com", "logo_url": "https://logo.clearbit.com/writesonic.com", "stars": 4, "category": "Marketing"},
   {"name": "Filmora", "description": "Video editing with smart cutout and denoise.", "link": "https://filmora.wondershare.com", "logo_url": "https://logo.clearbit.com/wondershare.com", "stars": 4, "category": "Video"},
-  {"name": "Summarize.tech", "description": "Digests YouTube videos into summaries.", "link": "https://www.summarize.tech", "logo_url": "https://logo.clearbit.com/summarize.tech", "stars": 4, "category": "Productivity"},
   {"name": "Udio", "description": "Music generator from prompts.", "link": "https://www.udio.com", "logo_url": "https://logo.clearbit.com/udio.com", "stars": 4, "category": "Content Creation"},
   {"name": "Quizizz", "description": "Assessments to enhance learning.", "link": "https://quizizz.com", "logo_url": "https://logo.clearbit.com/quizizz.com", "stars": 4, "category": "Education"},
   {"name": "Freepik AI", "description": "High-quality images and illustrations.", "link": "https://www.freepik.com/ai", "logo_url": "https://logo.clearbit.com/freepik.com", "stars": 4, "category": "Design"},
@@ -51,15 +52,17 @@ function NewToolsThisMonth() {
       {/* Tools Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {displayTools.map((tool, index) => (
-          <div
-            key={index}
-            className="bg-white/10 backdrop-blur-sm rounded-lg p-4 hover:bg-white/20 transition-all duration-300 cursor-pointer"
-            onClick={() => openToolLink(tool.link)}
+          <div key={index} className="flex flex-col gap-1">
+          <OutboundLink
+            href={tool.link}
+            placement="new-tools"
+            showTag={false}
+            className="block bg-white/10 rounded-lg p-4 hover:bg-white/20 transition-colors duration-300"
           >
             <div className="flex items-center space-x-3 mb-3">
-              {tool.logo_url ? (
+              {logoSrc(tool.logo_url, tool.link) ? (
                 <img
-                  src={tool.logo_url}
+                  src={logoSrc(tool.logo_url, tool.link)!}
                   alt={`${tool.name} logo`}
                   className="w-10 h-10 object-cover rounded-lg bg-white/20"
                   onError={(e) => {
@@ -92,6 +95,8 @@ function NewToolsThisMonth() {
               </span>
               <ChevronRight className="h-4 w-4 text-white/60" />
             </div>
+          </OutboundLink>
+          {linkKind(tool.link) && <PaidLinkTag kind={linkKind(tool.link)!} />}
           </div>
         ))}
       </div>

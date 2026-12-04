@@ -1,3 +1,19 @@
+import defaultColors from 'tailwindcss/colors'
+
+/**
+ * Row 193 (2026-12-04): the AetherWave palette. Pink #ff2ea6 and cyan #06b6d4 on a near-black base,
+ * gold (amber) as the warm accent, NO purple: every purple, violet, indigo and fuchsia class in the
+ * app resolves to the brand pink, every blue, sky and teal to cyan, and gray is the near-black scale.
+ */
+const brandPink = {
+  50: '#fff0f8', 100: '#ffd6ec', 200: '#ffadd9', 300: '#ff7fc4', 400: '#ff55b3', 500: '#ff2ea6',
+  600: '#e01a8c', 700: '#b31270', 800: '#860d54', 900: '#5a0839', 950: '#33041f',
+}
+const nearBlack = {
+  50: '#f5f5f7', 100: '#e9e8ee', 200: '#d4d3db', 300: '#b6b5c0', 400: '#a5a4b2', 500: '#908f9c',
+  600: '#4a4952', 700: '#2e2f36', 800: '#1d1f25', 900: '#15161b', 950: '#0b0b0f',
+}
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: ['class'],
@@ -5,11 +21,26 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        'orbitron': ['Orbitron', 'sans-serif'],
-        'open-sans': ['Open Sans', 'sans-serif'],
-        'sans': ['Open Sans', 'sans-serif'], // Make Open Sans the default sans font
+        'orbitron': ['Inter', 'system-ui', 'sans-serif'],
+        'open-sans': ['Inter', 'system-ui', 'sans-serif'],
+        'inter': ['Inter', 'system-ui', 'sans-serif'],
+        'poppins': ['Inter', 'system-ui', 'sans-serif'],
+        'sans': ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        'mono': ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       colors: {
+        purple: brandPink,
+        violet: brandPink,
+        indigo: brandPink,
+        fuchsia: brandPink,
+        pink: brandPink,
+        blue: defaultColors.cyan,
+        sky: defaultColors.cyan,
+        teal: defaultColors.cyan,
+        gray: nearBlack,
+        slate: nearBlack,
+        gold: defaultColors.amber,
+        aw: { pink: '#ff2ea6', cyan: '#06b6d4', gold: '#f59e0b', base: '#0b0b0f', surface: '#15161b', card: '#1d1f25', text: '#e9e8ee', muted: '#a5a4b2' },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {

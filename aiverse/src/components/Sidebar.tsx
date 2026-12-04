@@ -125,9 +125,6 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
           >
             <Brain className="h-5 w-5 mr-3" />
             <span className="flex-1">All Tools</span>
-            <span className="ml-auto text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full font-inter dark:bg-gray-700 dark:text-gray-300">
-              1000
-            </span>
           </Link>
 
           {/* Categories List */}
@@ -158,9 +155,8 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
                     {categoryIcons[category.slug] || <Brain className="h-5 w-5" />}
                   </span>
                   <span className="flex-1 truncate">{category.name}</span>
-                  <span className="ml-2 text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full font-inter dark:bg-gray-700 dark:text-gray-300">
-                    {category.tools_count}
-                  </span>
+                  {/* Row 193: tools_count is stale in the database (403 "AI" tools of 125 in all, from a
+                      triple bulk insert), and All Tools said a hard-coded 1000, so no count is shown. */}
                 </Link>
               ))}
             </div>
