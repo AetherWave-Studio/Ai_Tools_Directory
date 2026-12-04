@@ -67,7 +67,7 @@ function Footer() {
                 <li key={id}><a href={platformUrl(path, 'footer', id)} target="_blank" rel="noopener noreferrer" className="aw-footer-link">{label}</a></li>
               ))}
               <li className="aw-visit-wrap"><OutboundLink href="https://amzn.to/4cJpZYz" placement="footer" className="aw-footer-link">Our book on Amazon</OutboundLink></li>
-              <li><a href="https://blog.aetherwavestudio.com" target="_blank" rel="noopener noreferrer" className="aw-footer-link">Blog</a></li>
+              <li><a href={platformUrl('https://blog.aetherwavestudio.com', 'footer', 'blog')} target="_blank" rel="noopener noreferrer" className="aw-footer-link">Blog</a></li>
               <li><a href="mailto:support@aetherwavestudio.com" className="aw-footer-link">Contact support</a></li>
             </ul>
           </div>
