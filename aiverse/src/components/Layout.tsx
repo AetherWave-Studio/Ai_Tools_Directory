@@ -3,7 +3,7 @@ import { Outlet, Link } from 'react-router-dom'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import Sidebar from './Sidebar'
 import Footer from './Footer'
-import { PLATFORM_ORIGIN, platformUrl } from '../lib/platform'
+import { PLATFORM_ORIGIN, platformUrl, isPlatformLink } from '../lib/platform'
 
 /**
  * Site shell (row 193, 2026-12-04): AetherWave look, always dark on the near-black base.
@@ -22,7 +22,7 @@ const NAV: { label: string; href: string; external?: boolean; internal?: boolean
 ]
 
 function navHref(item: (typeof NAV)[number]) {
-  return item.href.startsWith(PLATFORM_ORIGIN) ? platformUrl(item.href, 'header', item.content) : item.href
+  return isPlatformLink(item.href) ? platformUrl(item.href, 'header', item.content) : item.href
 }
 
 function Layout() {

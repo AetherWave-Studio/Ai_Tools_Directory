@@ -7,6 +7,10 @@ import {
 } from 'lucide-react'
 import { openToolLink } from '../utils/affiliateLinks'
 import OutboundLink from '../components/OutboundLink'
+import { isPlatformLink, platformUrl } from '../lib/platform'
+
+/** Row 193: every link from this page to the platform or its blog carries utm_source=ai-hub. */
+const utm = (href: string, content?: string) => (isPlatformLink(href) ? platformUrl(href, 'about', content) : href)
 
 /* ------------------------------------------------------------------ */
 /*  R2 asset base                                                      */
@@ -110,21 +114,23 @@ function AboutPage() {
 
           <div className="flex flex-wrap justify-center gap-4">
             <a
-              href="https://aetherwavestudio.com"
+              href={utm('https://aetherwavestudio.com', 'hero-launch')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold text-sm hover:brightness-110 transition shadow-lg shadow-purple-900/40"
             >
               Launch Studio <ArrowRight className="h-4 w-4" />
             </a>
-            <a
-              href="https://amzn.to/4cJpZYz"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-gray-600 text-gray-300 font-medium text-sm hover:border-purple-500 hover:text-white transition"
-            >
-              <BookOpen className="h-4 w-4" /> Get the E-Book
-            </a>
+            <span className="inline-flex items-center gap-2">
+              {/* amzn.to carries our Associates tag: rel=sponsored + the tag beside it (OutboundLink) */}
+              <OutboundLink
+                href="https://amzn.to/4cJpZYz"
+                placement="about"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-gray-600 text-gray-300 font-medium text-sm hover:border-purple-500 hover:text-white transition"
+              >
+                <BookOpen className="h-4 w-4" /> Get the E-Book
+              </OutboundLink>
+            </span>
           </div>
         </div>
       </section>
@@ -140,7 +146,7 @@ function AboutPage() {
           {studios.map((s) => (
             <a
               key={s.name}
-              href={s.href}
+              href={utm(s.href)}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative rounded-2xl bg-gray-900/60 border border-gray-800 p-6 hover:border-gray-600 transition-all hover:-translate-y-1"
@@ -168,7 +174,7 @@ function AboutPage() {
             {resources.map((r) => (
               <a
                 key={r.title}
-                href={r.href}
+                href={utm(r.href)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group rounded-2xl bg-[#0f0f1a] border border-gray-800 overflow-hidden hover:border-gray-600 transition-all hover:-translate-y-1"
@@ -201,7 +207,7 @@ function AboutPage() {
             <h2 className="text-3xl sm:text-4xl font-bold">Building in Public</h2>
           </div>
           <a
-            href="https://blog.aetherwavestudio.com"
+            href={utm('https://blog.aetherwavestudio.com', 'blog-all')}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-cyan-400 transition-colors"
@@ -214,7 +220,7 @@ function AboutPage() {
           {blogPosts.map((post, i) => (
             <a
               key={post.slug}
-              href={`https://blog.aetherwavestudio.com/blog/${post.slug}`}
+              href={utm(`https://blog.aetherwavestudio.com/blog/${post.slug}`, 'blog-post')}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-4 rounded-xl bg-gray-900/40 border border-gray-800 px-5 py-4 hover:border-gray-600 hover:bg-gray-900/60 transition-all"
@@ -227,7 +233,7 @@ function AboutPage() {
         </div>
 
         <a
-          href="https://blog.aetherwavestudio.com"
+          href={utm('https://blog.aetherwavestudio.com', 'blog-all')}
           target="_blank"
           rel="noopener noreferrer"
           className="sm:hidden inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-cyan-400 transition-colors mt-6"
@@ -348,7 +354,7 @@ function AboutPage() {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
-              href="https://aetherwavestudio.com"
+              href={utm('https://aetherwavestudio.com', 'bottom-cta')}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold hover:brightness-110 transition shadow-lg shadow-purple-900/40"
