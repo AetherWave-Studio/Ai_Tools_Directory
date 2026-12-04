@@ -66,7 +66,7 @@ const socials = [
   { name: 'X / Twitter', handle: '@aetherwave_ai', href: 'https://x.com/aetherwave_ai', svg: <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/> },
   { name: 'Discord', handle: 'AetherWave Studio', href: 'https://discord.gg/BVRHUfZS', svg: <path d="M20.317 4.37a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.618-1.25.077.077 0 00-.079-.037A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 00.031.056 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.873-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.11 13.11 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.1.246.198.373.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.892.076.076 0 00-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 00.084.029 19.84 19.84 0 006.002-3.03.077.077 0 00.031-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.028z"/> },
   { name: 'Facebook', handle: 'AetherWaveStudio', href: 'https://facebook.com/AetherWaveStudio', svg: <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/> },
-  { name: 'YouTube', handle: 'SOLO Documentary', href: 'https://youtube.com/playlist?list=PLBd687cK8TsTH8ZgtxE5VerCpE24qoIw5', svg: <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/> },
+  { name: 'YouTube', handle: 'SOLO Documentary', href: 'https://www.youtube.com/playlist?list=PLSfoVQZaYqxw', svg: <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/> },
 ]
 
 const blogPosts = [
@@ -243,25 +243,41 @@ function AboutPage() {
               <p className="text-xs font-semibold tracking-[0.2em] uppercase text-amber-400 mb-3">YouTube Series</p>
               <h2 className="text-3xl sm:text-4xl font-bold mb-4">SOLO: Building AetherWave</h2>
               <p className="text-gray-400 leading-relaxed mb-6">
-                A documentary series following the journey of building an AI-native creative platform
-                as a solo founder — from the first line of code to production. Real challenges, real solutions, no script.
+                A documentary series about building an AI-native creative platform with Claude Code: one founder,
+                one coding agent, and the notes that carried over from one session to the next. Season 1 is fourteen
+                episodes and a full-length film, each with its receipts from the record.
               </p>
-              <a
-                href="https://youtube.com/playlist?list=PLBd687cK8TsTH8ZgtxE5VerCpE24qoIw5"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-red-600 text-white font-semibold text-sm hover:bg-red-500 transition"
-              >
-                <Play className="h-4 w-4" /> Watch on YouTube
-              </a>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="https://aetherwavestudio.com/solo?utm_source=ai-hub&utm_medium=referral&utm_campaign=solo&utm_content=about_documentary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-amber-500 text-gray-950 font-semibold text-sm hover:bg-amber-400 transition"
+                >
+                  <Play className="h-4 w-4" /> Watch Season 1
+                </a>
+                <a
+                  href="https://www.youtube.com/playlist?list=PLSfoVQZaYqxw"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gray-600 text-gray-300 font-medium text-sm hover:border-amber-400 hover:text-white transition"
+                >
+                  YouTube playlist <ExternalLink className="h-4 w-4" />
+                </a>
+              </div>
             </div>
-            <div className="w-full md:w-80 aspect-video rounded-2xl bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 flex items-center justify-center overflow-hidden">
+            <a
+              href="https://aetherwavestudio.com/solo?utm_source=ai-hub&utm_medium=referral&utm_campaign=solo&utm_content=about_still"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block w-full md:w-80 aspect-video rounded-2xl bg-gray-900 border border-gray-700 overflow-hidden"
+            >
               <img
-                src={`${BLOG}/luminious.jpg`}
-                alt="SOLO Documentary"
-                className="w-full h-full object-cover opacity-80"
+                src="https://i.ytimg.com/vi/SjokN0UQCMw/hqdefault.jpg"
+                alt="SOLO: Building AetherWave, Episode 0, Prologue"
+                className="w-full h-full object-cover"
               />
-            </div>
+            </a>
           </div>
         </div>
       </section>
