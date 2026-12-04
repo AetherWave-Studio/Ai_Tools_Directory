@@ -1,5 +1,6 @@
 import React from 'react'
 import { Sparkles, Music, Video, Image as ImageIcon, ArrowRight, Wand2 } from 'lucide-react'
+import { platformUrl } from '../lib/platform'
 
 /**
  * AetherWaveTopHero
@@ -11,9 +12,8 @@ import { Sparkles, Music, Video, Image as ImageIcon, ArrowRight, Wand2 } from 'l
  * in the main site's GA4.
  */
 
-const UTM = 'utm_source=ai-hub&utm_medium=top-hero&utm_campaign=directory_funnel'
-const TRY_URL = `https://aetherwavestudio.com/?${UTM}`
-const PRICING_URL = `https://aetherwavestudio.com/pricing?${UTM}`
+const TRY_URL = platformUrl('/', 'top-hero', 'start')
+const PRICING_URL = platformUrl('/pricing', 'top-hero', 'pricing')
 
 // Branded background clips already shipped in /public/assets - one per medium.
 const MONTAGE = [
@@ -25,10 +25,7 @@ const MONTAGE = [
 
 function AetherWaveTopHero() {
   return (
-    <div className="relative overflow-hidden rounded-3xl mb-10 border border-white/10 shadow-2xl bg-[#0a0a0f]">
-      {/* Brand glow accents (pink + cyan, no purple) */}
-      <div className="absolute -top-24 -right-16 w-96 h-96 rounded-full blur-3xl bg-[#ff2ea6]/20" />
-      <div className="absolute -bottom-24 -left-16 w-96 h-96 rounded-full blur-3xl bg-[#06b6d4]/20" />
+    <div className="relative overflow-hidden rounded-3xl mb-10 border border-white/10 shadow-2xl bg-[#111216]">
 
       <div className="relative grid md:grid-cols-2 gap-8 p-8 md:p-12 items-center">
         {/* Left: copy + CTAs */}
@@ -40,9 +37,9 @@ function AetherWaveTopHero() {
             </span>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-4" style={{ fontFamily: "'Space Grotesk', 'Inter', sans-serif" }}>
+          <h1 className="text-3xl md:text-5xl font-bold leading-tight mb-4" >
             <span className="text-white">Create music, video, and images with </span>
-            <span className="bg-gradient-to-r from-[#ff2ea6] to-[#06b6d4] bg-clip-text text-transparent">AI</span>
+            <span className="text-[#ff2ea6]">AI</span>
           </h1>
 
           <p className="text-gray-300 text-base md:text-lg leading-relaxed mb-6 max-w-xl">
@@ -71,7 +68,7 @@ function AetherWaveTopHero() {
               href={TRY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm text-white bg-gradient-to-r from-[#ff2ea6] to-[#06b6d4] hover:opacity-90 transition-opacity shadow-lg shadow-[#ff2ea6]/20"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm text-[#14151a] bg-[#ff2ea6] hover:bg-[#ff5cb8] transition-colors"
             >
               Start Free <ArrowRight className="w-4 h-4" />
             </a>

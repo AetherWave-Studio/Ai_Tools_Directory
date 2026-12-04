@@ -11,10 +11,14 @@ declare global {
   }
 }
 
+/** 'affiliate' pays cash commission; 'referral' pays us credits or a bonus. Both are disclosed next to the link. */
+export type LinkKind = 'affiliate' | 'referral'
+
 interface AffiliateConfig {
   pattern: string | RegExp;
   convertToAffiliate: (originalUrl: string) => string;
   network?: string;
+  kind: LinkKind;
 }
 
 // Configure your affiliate links here
@@ -22,26 +26,37 @@ const affiliateConfigs: AffiliateConfig[] = [
   // Active affiliate partnerships
   {
     pattern: /elevenlabs\.io/i,
-    network: 'direct',
+    network: 'partnerstack',
+    kind: 'affiliate',
     convertToAffiliate: () => `https://try.elevenlabs.io/5nlkb0r3t02z`
   },
   {
     pattern: /pollo\.ai/i,
     network: 'direct',
+    kind: 'affiliate',
     convertToAffiliate: () => `https://pollo.ai?ref=ndk1mgu`
   },
   {
     pattern: /synthesia\.io/i,
-    network: 'partnerstack',
+    network: 'rewardful',
+    kind: 'affiliate',
     convertToAffiliate: () => `https://www.synthesia.io/?via=andrew-froehlich`
   },
   {
     pattern: /abacus\.ai|chatllm\.abacus/i,
     network: 'referral',
+    kind: 'affiliate',
     convertToAffiliate: () => `https://chatllm.abacus.ai/RhLptmHbkJ`
   },
+  {
+    // Suno's invite pays credits, not cash (row 193 research, 2026-12-04)
+    pattern: /(^|\/\/)(www\.)?suno\.(com|ai)/i,
+    network: 'direct',
+    kind: 'referral',
+    convertToAffiliate: () => `https://suno.com/invite/@drewfroehlich`
+  },
 
-  // Future affiliate slots — uncomment and add your IDs when approved
+  // Future affiliate slots: uncomment and add your IDs when approved
   // {
   //   pattern: /canva\.com/i,
   //   network: 'impact',
@@ -87,7 +102,22 @@ const affiliateConfigs: AffiliateConfig[] = [
 /**
  * Converts a tool link to its affiliate version if configured
  */
+/**
+ * Tool sites that moved (row 193, checked in a real browser 2026-12-04). The directory rows live in the
+ * database, which this site cannot write, so a known move is fixed here, before any affiliate swap.
+ */
+const MOVED: [RegExp, string][] = [
+  [/^https?:\/\/(grok\.)?x\.ai\/?$/i, 'https://grok.com'], // x.ai and grok.x.ai now land on spacexsi.com
+]
+
+/** The tool's current URL when it moved, else the URL as given. */
+export function currentLink(link: string): string {
+  for (const [re, to] of MOVED) if (re.test(link)) return to
+  return link
+}
+
 export function getAffiliateLink(originalLink: string): string {
+  originalLink = currentLink(originalLink)
   for (const config of affiliateConfigs) {
     const matches = typeof config.pattern === 'string'
       ? originalLink.includes(config.pattern)
@@ -103,6 +133,29 @@ export function getAffiliateLink(originalLink: string): string {
     }
   }
   return originalLink
+}
+
+function findConfig(link: string): AffiliateConfig | undefined {
+  return affiliateConfigs.find(config => typeof config.pattern === 'string'
+    ? link.includes(config.pattern)
+    : config.pattern.test(link))
+}
+
+/**
+ * The kind of paid link a tool URL becomes, or null when we earn nothing from it.
+ * @param link the tool's own URL (or an affiliate URL already)
+ */
+export function linkKind(link: string): LinkKind | null {
+  return findConfig(link)?.kind ?? null
+}
+
+/**
+ * Track a click on any outbound link (used by OutboundLink; opening is left to the anchor).
+ * @param href the URL actually opened
+ * @param kind the paid-link kind, or null
+ */
+export function trackOutboundClick(href: string, kind: LinkKind | null): void {
+  trackClick(href, kind !== null)
 }
 
 /**

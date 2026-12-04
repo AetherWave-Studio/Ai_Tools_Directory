@@ -1,7 +1,9 @@
 import React, { useState } from 'react'
+import { logoSrc } from '../lib/logo'
 import { ExternalLink, Star, Heart, Award, Sparkles } from 'lucide-react'
 import { Tool } from '../lib/supabase'
-import { openToolLink } from '../utils/affiliateLinks'
+import OutboundLink from './OutboundLink'
+import MadeWithAetherWave from './MadeWithAetherWave'
 
 interface ToolCardProps {
   tool: Tool
@@ -11,10 +13,6 @@ interface ToolCardProps {
 function ToolCard({ tool, viewMode }: ToolCardProps) {
   const [imageError, setImageError] = useState(false)
   const [isHovered, setIsHovered] = useState(false)
-
-  const handleToolClick = () => {
-    openToolLink(tool.link)
-  }
 
   const handleImageError = () => {
     setImageError(true)
@@ -41,9 +39,9 @@ function ToolCard({ tool, viewMode }: ToolCardProps) {
         <div className="flex items-center space-x-4 w-full">
           {/* Logo with 3D effect */}
           <div className="flex-shrink-0">
-            {!imageError && tool.logo_url ? (
+            {!imageError && logoSrc(tool.logo_url, tool.link) ? (
               <img
-                src={tool.logo_url}
+                src={logoSrc(tool.logo_url, tool.link)!}
                 alt={`${tool.name} logo`}
                 className="card-icon tool-logo-3d"
                 onError={handleImageError}
@@ -60,7 +58,7 @@ function ToolCard({ tool, viewMode }: ToolCardProps) {
           <div className="flex-1 min-w-0">
             {/* Tool Name with badges */}
             <div className="flex items-center mb-2">
-              <h3 className="card-title mr-3 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+              <h3 className="card-title mr-3 group-hover:text-[#ff2ea6] transition-colors">
                 {tool.name}
               </h3>
               {isNew && (
@@ -96,16 +94,14 @@ function ToolCard({ tool, viewMode }: ToolCardProps) {
                 )}
               </div>
               
-              {/* Visit Button */}
-              <button
-                onClick={handleToolClick}
-                className="visit-button group-hover:scale-105 transition-transform"
-                title={`Visit ${tool.name}`}
-                aria-label={`Visit ${tool.name} website`}
-              >
-                Visit
-              </button>
+              {/* Visit link: affiliate links carry their own tag (OutboundLink) */}
+              <span className="aw-visit-wrap">
+                <OutboundLink href={tool.link} placement="directory" className="visit-button" title={`Visit ${tool.name}`} ariaLabel={`Visit ${tool.name} website`}>
+                  Visit
+                </OutboundLink>
+              </span>
             </div>
+            <MadeWithAetherWave name={tool.name} link={tool.link} />
           </div>
         </div>
       </div>
@@ -120,9 +116,9 @@ function ToolCard({ tool, viewMode }: ToolCardProps) {
       onMouseLeave={() => setIsHovered(false)}
     >
       <div className="card-header">
-        {!imageError && tool.logo_url ? (
+        {!imageError && logoSrc(tool.logo_url, tool.link) ? (
           <img
-            src={tool.logo_url}
+            src={logoSrc(tool.logo_url, tool.link)!}
             alt={`${tool.name} logo`}
             className={`card-icon tool-logo-3d ${isHovered ? 'floating-element' : ''}`}
             onError={handleImageError}
@@ -167,16 +163,12 @@ function ToolCard({ tool, viewMode }: ToolCardProps) {
           </div>
         </div>
       </div>
-      <div className="card-footer">
-        <button
-          onClick={handleToolClick}
-          className="visit-button"
-          title={`Visit ${tool.name}`}
-          aria-label={`Visit ${tool.name} website`}
-        >
+      <MadeWithAetherWave name={tool.name} link={tool.link} />
+      <div className="card-footer aw-visit-wrap">
+        <OutboundLink href={tool.link} placement="directory" className="visit-button" title={`Visit ${tool.name}`} ariaLabel={`Visit ${tool.name} website`}>
           <span>Visit</span>
-          <ExternalLink className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
-        </button>
+          <ExternalLink className="h-3 w-3 ml-1" aria-hidden="true" />
+        </OutboundLink>
       </div>
     </div>
   )

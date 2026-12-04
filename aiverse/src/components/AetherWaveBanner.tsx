@@ -1,5 +1,6 @@
 import React from 'react'
 import { Sparkles, Music, Video, Image as ImageIcon, ArrowRight } from 'lucide-react'
+import { platformUrl } from '../lib/platform'
 
 /**
  * AetherWaveBanner - secondary AetherWave funnel CTA at the foot of the index.
@@ -7,16 +8,12 @@ import { Sparkles, Music, Video, Image as ImageIcon, ArrowRight } from 'lucide-r
  * NO purple. Links are UTM-tagged for funnel measurement in the main GA4.
  */
 
-const UTM = 'utm_source=ai-hub&utm_medium=footer-banner&utm_campaign=directory_funnel'
-const TRY_URL = `https://aetherwavestudio.com/?${UTM}`
-const PRICING_URL = `https://aetherwavestudio.com/pricing?${UTM}`
+const TRY_URL = platformUrl('/', 'footer-banner', 'start')
+const PRICING_URL = platformUrl('/pricing', 'footer-banner', 'pricing')
 
 function AetherWaveBanner() {
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-[#0a0a0f] p-6 md:p-8 mb-8 border border-white/10">
-      {/* Brand glow (pink + cyan) */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-[#ff2ea6]/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-48 h-48 bg-[#06b6d4]/10 rounded-full blur-3xl" />
+    <div className="relative overflow-hidden rounded-2xl bg-[#111216] p-6 md:p-8 mb-8 border border-white/10">
 
       <div className="relative flex flex-col md:flex-row items-center gap-6">
         <div className="flex-1">
@@ -51,7 +48,7 @@ function AetherWaveBanner() {
               href={TRY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#ff2ea6] to-[#06b6d4] text-white font-semibold text-sm hover:opacity-90 transition-opacity shadow-lg shadow-[#ff2ea6]/20"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#ff2ea6] text-[#14151a] font-semibold text-sm hover:bg-[#ff5cb8] transition-colors"
             >
               Try Free <ArrowRight className="h-4 w-4" />
             </a>
@@ -69,7 +66,7 @@ function AetherWaveBanner() {
         {/* Logo area */}
         <div className="hidden md:flex flex-shrink-0 items-center justify-center w-32 h-32 rounded-2xl bg-white/5 border border-white/10">
           <img
-            src="https://pub-072d159fccde4f248d11860d471880b6.r2.dev/template-assets/Logos/Logo-landscape-3c-t.png"
+            src="/brand/aetherwave-mark.svg"
             alt="AetherWave Studio"
             className="w-24 h-24 object-contain"
           />
