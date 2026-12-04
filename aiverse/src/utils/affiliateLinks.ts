@@ -49,6 +49,13 @@ const affiliateConfigs: AffiliateConfig[] = [
     convertToAffiliate: () => `https://chatllm.abacus.ai/RhLptmHbkJ`
   },
   {
+    // Our book on Amazon: amzn.to/4cJpZYz resolves with tag=aetherwavestu-20 (Associates), checked 2026-12-04
+    pattern: /(^|\/\/)amzn\.to\//i,
+    network: 'amazon-associates',
+    kind: 'affiliate',
+    convertToAffiliate: (url) => url
+  },
+  {
     // Suno's invite pays credits, not cash (row 193 research, 2026-12-04)
     pattern: /(^|\/\/)(www\.)?suno\.(com|ai)/i,
     network: 'direct',

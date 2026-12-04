@@ -6,6 +6,7 @@ import {
   Wand2, Radio, Headphones, MonitorPlay, Layers
 } from 'lucide-react'
 import { openToolLink } from '../utils/affiliateLinks'
+import OutboundLink from '../components/OutboundLink'
 
 /* ------------------------------------------------------------------ */
 /*  R2 asset base                                                      */
@@ -320,19 +321,20 @@ function AboutPage() {
 
         <div className="flex flex-wrap justify-center gap-5">
           {partners.map((p) => (
-            <a
-              key={p.name}
-              href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-4 rounded-xl bg-gray-900/40 border border-gray-800 px-6 py-4 hover:border-gray-600 transition-all w-full sm:w-auto sm:min-w-[280px]"
-            >
-              <img src={p.img} alt={p.name} className="w-10 h-10 rounded-lg object-cover" />
-              <div>
-                <div className="text-sm font-semibold">{p.name}</div>
-                <div className="text-xs text-gray-500">{p.desc}</div>
-              </div>
-            </a>
+            <div key={p.name} className="flex flex-col items-start gap-2 w-full sm:w-auto">
+              {/* Row 193: both are paid links, so OutboundLink adds rel=sponsored and the tag beside it */}
+              <OutboundLink
+                href={p.href}
+                placement="about"
+                className="group flex items-center gap-4 rounded-xl bg-gray-900/40 border border-gray-800 px-6 py-4 hover:border-gray-600 transition-all w-full sm:w-auto sm:min-w-[280px]"
+              >
+                <img src={p.img} alt={p.name} className="w-10 h-10 rounded-lg object-cover" />
+                <span className="block">
+                  <span className="block text-sm font-semibold">{p.name}</span>
+                  <span className="block text-xs text-gray-500">{p.desc}</span>
+                </span>
+              </OutboundLink>
+            </div>
           ))}
         </div>
       </section>

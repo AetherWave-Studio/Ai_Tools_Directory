@@ -76,13 +76,13 @@ function Layout() {
         </div>
       </nav>
 
-      <p className="aw-disclosure" role="note">
-        Some links here are affiliate or referral links, each marked where it appears. If you sign up through one we may earn a commission or credits, at no cost to you. It never changes where a tool is listed.
-      </p>
-
       <div className="flex">
         <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
         <div className="flex-1 md:ml-64 flex flex-col min-h-[calc(100vh-4rem)] min-w-0">
+          {/* Inside the content column: the fixed sidebar would cover its first 240 px at md and up */}
+          <p className="aw-disclosure" role="note">
+            Some links here are affiliate or referral links, each marked where it appears. If you sign up or buy through one we may earn a commission or credits, at no cost to you. As an Amazon Associate we earn from qualifying purchases. It never changes where a tool is listed.
+          </p>
           <main id="main-content" className="flex-1">
             <Outlet />
           </main>

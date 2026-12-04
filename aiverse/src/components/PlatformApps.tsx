@@ -29,15 +29,18 @@ const GROUPS = ['All', ...Array.from(new Set(APPS.map((a) => a.group)))]
 function PlatformApps({ category }: { category?: string | null }) {
   const forCategory = useMemo(() => {
     if (!category) return null
-    const c = category.toLowerCase()
-    if (/music|audio|voice|sound/.test(c)) return 'Music'
-    if (/video|animation/.test(c)) return 'Video'
-    if (/image|design|art|photo/.test(c)) return 'Image'
+    // whole words of the slug only: "art" must not match "artificial-intelligence"
+    const words = new Set(category.toLowerCase().split(/[^a-z]+/))
+    const has = (...w: string[]) => w.some((x) => words.has(x))
+    if (has('music', 'audio', 'voice', 'sound')) return 'Music'
+    if (has('video', 'videos', 'animation')) return 'Video'
+    if (has('image', 'images', 'design', 'art', 'photo', 'photos')) return 'Image'
     return null
   }, [category])
   const [group, setGroup] = useState('All')
   const shown = APPS.filter((a) => (forCategory ? a.group === forCategory : group === 'All' || a.group === group))
-  if (forCategory && shown.length === 0) return null
+  // a category page with no matching medium (writing, chatbots...) shows no app section at all
+  if (category && (!forCategory || shown.length === 0)) return null
 
   return (
     <section className="aw-section" aria-labelledby="aw-apps-title">

@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { platformUrl } from '../lib/platform'
+import OutboundLink from './OutboundLink'
 
 /**
  * Footer (row 193, 2026-12-04): AetherWave brand, the platform's real app routes (UTM-tagged),
@@ -65,7 +66,7 @@ function Footer() {
               {RESOURCES.map(([label, path, id]) => (
                 <li key={id}><a href={platformUrl(path, 'footer', id)} target="_blank" rel="noopener noreferrer" className="aw-footer-link">{label}</a></li>
               ))}
-              <li><a href="https://amzn.to/4cJpZYz" target="_blank" rel="noopener noreferrer" className="aw-footer-link">Our book on Amazon</a></li>
+              <li className="aw-visit-wrap"><OutboundLink href="https://amzn.to/4cJpZYz" placement="footer" className="aw-footer-link">Our book on Amazon</OutboundLink></li>
               <li><a href="https://blog.aetherwavestudio.com" target="_blank" rel="noopener noreferrer" className="aw-footer-link">Blog</a></li>
               <li><a href="mailto:support@aetherwavestudio.com" className="aw-footer-link">Contact support</a></li>
             </ul>
